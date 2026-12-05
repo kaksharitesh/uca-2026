@@ -35,9 +35,12 @@ public class TrieTest {
         t.insert("dogs", 7);
         t.insert("dogss", 8);
 
-        System.out.println(t.getAllKeys("tom"));   // tom, tomorrow tomm, tommy
-        System.out.println(t.getAllKeys2("to", 4));  // tomm toss
-        System.out.println(t.getAllKeysEnding("s", 4));   //toss, cats dogs
-        System.out.println(t.getWildCard("*om*")); // tomm
+        System.out.println(t.getAllKeysByPrefix(""));   // all
+        System.out.println(t.getAllKeysByPrefix("tom"));   // tom, tomorrow tomm, tommy
+        System.out.println(t.getAllKeysByPrefixAndLength("to", 4));  // tomm toss
+        System.out.println(t.getAllKeysBySuffixAndLength('s', 4));   //toss, cats dogs   //***s
+        System.out.println(t.getAllKeysByPattern("*om*")); // tomm
+        System.out.println(t.getAllKeysByPattern("to**"));  // tomm toss
+        System.out.println(t.getAllKeysByPattern("***s"));  // //toss, cats dogs   //***s
      }
 }

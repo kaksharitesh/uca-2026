@@ -67,14 +67,14 @@ public class Trie {
         return false;
     }
 
-    public List<String> getAllKeys(String prefix) {
+    public List<String> getAllKeysByPrefix(String prefix) {
         TrieNode n = searchNode(prefix);
         List<String> result = new ArrayList<>();
-        getAllKeys(n, prefix, result);
+        getAllKeysByPrefix(n, prefix, result);
         return result;
     }
 
-    private void getAllKeys(TrieNode n, String prefix, List<String> result) {
+    private void getAllKeysByPrefix(TrieNode n, String prefix, List<String> result) {
         if (n == null) return;
         if (n.val != null) {
             result.add(prefix);
@@ -83,19 +83,19 @@ public class Trie {
             if (n.children[i] != null) {
                 char ch = (char) (i + 'a');
                 String word = prefix + ch;
-                getAllKeys(n.children[i], word, result);
+                getAllKeysByPrefix(n.children[i], word, result);
             }
         }
     }
 
-    public List<String> getAllKeys2(String prefix, int length) {
+    public List<String> getAllKeysByPrefixAndLength(String prefix, int length) {
         TrieNode n = searchNode(prefix);
         List<String> result = new ArrayList<>();
-        getAllKeys2(n, prefix, result, length);
+        getAllKeysByPrefixAndLength(n, prefix, result, length);
         return result;
     }
 
-    private void getAllKeys2(TrieNode n, String prefix, List<String> result, int length) {
+    private void getAllKeysByPrefixAndLength(TrieNode n, String prefix, List<String> result, int length) {
         if (n == null) return;
         if (n.val != null && prefix.length() == length) {
             result.add(prefix);
@@ -105,17 +105,62 @@ public class Trie {
             if (n.children[i] != null) {
                 char ch = (char) (i + 'a');
                 String word = prefix + ch;
-                getAllKeys2(n.children[i], word, result, length);
+                getAllKeysByPrefixAndLength(n.children[i], word, result, length);
             }
         }
     }
 
 
-    public List<String> getAllKeysEnding(String suffix, int length) {
-        return null;
+    public List<String> getAllKeysBySuffixAndLength(char suffix, int length) {
+        List<String> result = new ArrayList<>();
+        getAllKeysBySuffixAndLength(root, "", suffix, result, length);
+        return result;
     }
 
-    public List<String> getWildCard(String pattern) {
-        return null;
+    private void getAllKeysBySuffixAndLength(TrieNode n, String prefix, char suffix, List<String> result, int length) {
+        if (n == null || prefix.length() > length) return;
+        if (prefix.length() == length - 1) {
+            if (n.children[suffix - 'a'] != null && n.children[suffix - 'a'].val != null) {
+                result.add(prefix + suffix);
+            }
+            return;
+        }
+        for (int i = 0; i < 26; i++) {
+            if (n.children[i] != null) {
+                char ch = (char) (i + 'a');
+                String word = prefix + ch;
+                getAllKeysBySuffixAndLength(n.children[i], word, suffix, result, length);
+            }
+        }
+    }
+
+    public List<String> getAllKeysByPattern(String pattern) {
+        List<String> result = new ArrayList<>();
+        getAllKeysByPattern(root, "", pattern, result);
+        return result;
+    }
+
+    private void getAllKeysByPattern(TrieNode n, String prefix, String pattern, List<String> result) {
+        if (n == null) return;
+        if (prefix.length() == pattern.length()) {
+            if (n.val != null)
+                result.add(prefix);
+            return;
+        }
+        char currentPattern = pattern.charAt(prefix.length());
+        if (currentPattern != '*') {
+            if (n.children[currentPattern - 'a'] != null) {
+                String word = prefix + currentPattern;
+                getAllKeysByPattern(n.children[currentPattern - 'a'], word, pattern, result);
+            }
+        } else {
+            for (int i = 0; i < 26; i++) {
+                if (n.children[i] != null) {
+                    char ch = (char) (i + 'a');
+                    String word = prefix + ch;
+                    getAllKeysByPattern(n.children[i], word, pattern, result);
+                }
+            }
+        }
     }
 }
